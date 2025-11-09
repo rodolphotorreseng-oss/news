@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Central Operacional News (CON)</title>
+<link rel="icon" href="assets/favicon.svg">
+<link rel="stylesheet" href="style.css">
+<!-- Leaflet -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<!-- jsPDF -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><div class="logo">NEWS</div><div class="title">Central Operacional News (CON)</div></div>
+  <div class="controls">
+    <input id="searchInput" placeholder="Buscar notícias (ex: roubo, BR-101)" />
+    <button id="btnUpdate">Atualizar</button>
+    <button id="btnCSV">Baixar CSV</button>
+    <button id="btnPDF">Baixar PDF</button>
+    <div class="datetime" id="now">-</div>
+  </div>
+</header>
+
+<div class="filters">
+  <div class="filter-row">
+    <label>Notícias
+      <select id="typeSelect">
+        <option value="">Todas</option>
+        <option>Roubo</option>
+        <option>Furto</option>
+        <option>Acidente</option>
+        <option>Trânsito</option>
+        <option>Interdição</option>
+        <option>Portos/Marítimos</option>
+        <option>Sindicatos/Greves</option>
+        <option>Internacional</option>
+        <option>Logística</option>
+      </select>
+    </label>
+
+    <label>Região
+      <select id="regionSelect">
+        <option value="">Todas</option>
+        <option>Norte</option><option>Nordeste</option><option>Centro-Oeste</option><option>Sudeste</option><option>Sul</option>
+      </select>
+    </label>
+
+    <label>Rodovia Federal
+      <select id="rodoviaSelect"><option value="">Todas</option></select>
+    </label>
+  </div>
+</div>
+
+<main class="container">
+  <section class="left">
+    <div class="cards">
+      <div class="card stat">Total: <span id="statTotal">0</span></div>
+      <div class="card stat">Acidentes: <span id="statAcc">0</span></div>
+      <div class="card stat">Interdições: <span id="statInt">0</span></div>
+      <div class="card stat">Roubo/Furto: <span id="statTheft">0</span></div>
+    </div>
+
+    <div class="charts">
+      <canvas id="chartTypes" height="140"></canvas>
+      <canvas id="chartRegions" height="140"></canvas>
+    </div>
+
+    <div class="mapcard">
+      <div class="mapheader"><h3>Mapa — ocorrências</h3><button id="expandMap">⛶</button></div>
+      <div id="map" style="height:360px;"></div>
+    </div>
+
+    <h2 class="news-title">Notícias — <span id="lastFetch">-</span></h2>
+    <div id="newsList"></div>
+  </section>
+
+  <aside class="right">
+    <div class="card weather">
+      <h3>Previsão — São Paulo</h3>
+      <div id="weather">Carregando...</div>
+    </div>
+
+    <div class="card concessionarias">
+      <h3>Concessionárias</h3>
+      <div id="concessList">Carregando...</div>
+    </div>
+
+    <div class="card phones">
+      <h3>Telefones úteis</h3>
+      <ul>
+        <li>Corpo de Bombeiros — 193</li>
+        <li>Polícia Civil — 181</li>
+        <li>Polícia Militar — 190</li>
+        <li>SAMU — 192</li>
+        <li>PRF — 191</li>
+        <li>Defesa Civil — 199</li>
+      </ul>
+    </div>
+  </aside>
+</main>
+
+<footer class="footer">TORRES - Central Operacional News (CON)</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

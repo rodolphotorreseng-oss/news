@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Login - CON</title><link rel="stylesheet" href="style.css"></head>
+<body class="login-page">
+  <div class="login-box">
+    <h1>TORRES - Central Operacional News (CON)</h1>
+    <p>Acesso restrito</p>
+    <input id="user" placeholder="Usuário" />
+    <input id="pass" type="password" placeholder="Senha" />
+    <button id="btnLogin">Entrar</button>
+    <p id="msg" class="msg"></p>
+  </div>
+  <script>
+    document.getElementById('btnLogin').addEventListener('click', function(){
+      var u = document.getElementById('user').value.trim();
+      var p = document.getElementById('pass').value.trim();
+      if(u==='adm' && p==='adm'){ sessionStorage.setItem('congrl_auth','adm'); window.location.href='index.html'; }
+      else { document.getElementById('msg').innerText='Usuário ou senha inválidos'; }
+    });
+  </script>
+</body>
+</html>
